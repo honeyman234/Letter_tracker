@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Manage Letters</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="style.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+<div class="container py-4">
+  <header class="d-flex align-items-center justify-content-between mb-3">
+    <h2 class="h5 mb-0">📄 Letters</h2>
+    <div>
+      <a href="index.html" class="btn btn-outline-secondary me-2">← Dashboard</a>
+      <button class="btn btn-primary" data-bs-toggle="collapse" data-bs-target="#addForm">+ Add Letter</button>
+    </div>
+  </header>
+
+  <!-- Add form (collapsible) -->
+  <div id="addForm" class="collapse mb-4">
+    <div class="card shadow-sm p-3">
+      <form id="letterForm" class="row g-3">
+        <div class="col-md-4">
+          <label class="form-label">Taxpayer</label>
+          <input id="recipient" class="form-control" required>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">Tax Identification No</label>
+          <input id="ref" class="form-control">
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">Subject / Brief</label>
+          <input id="subject" class="form-control" required>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">Date Issued</label>
+          <input id="dateIssued" type="date" class="form-control" required>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">Response Due Date</label>
+          <input id="dueDate" type="date" class="form-control" required>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">Officer</label>
+          <input id="officer" class="form-control" required>
+        </div>
+
+        <div class="col-12 text-end">
+          <button class="btn btn-success" type="submit">Dispatch</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Search -->
+  <div class="mb-3">
+    <div class="input-group">
+      <input id="searchBox" class="form-control" placeholder="Search by recipient, subject, ref or TIN">
+      <button id="clearSearch" class="btn btn-outline-secondary">Clear</button>
+    </div>
+  </div>
+
+  <!-- Table -->
+  <div class="card shadow-sm">
+    <div class="card-body p-2">
+      <div class="table-responsive">
+        <table class="table table-hover table-sm mb-0">
+          <thead class="table-light small">
+<tr>
+  <th>Recipient</th>
+  <th>Subject</th>
+  <th>Tax Identification no</th>
+  <th>Date Issued</th>
+  <th>Due Date</th>
+  <th>Days Remaining</th> <!-- NEW -->
+  <th>Officer</th>
+  <th class="text-end">Actions</th>
+</tr>
+</thead>
+
+          <tbody id="letterTableBody"></tbody>
+        </table>
+      </div>
+      <div id="emptyState" class="p-4 text-center text-muted">No letters yet. Click <strong>+ Add Letter</strong> to begin.</div>
+    </div>
+  </div>
+</div>
+
+<!-- Edit Modal -->
+<div class="modal fade" id="editModal" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+      <form id="editForm" class="modal-form">
+        <div class="modal-header">
+          <h5 class="modal-title">Edit Letter</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body row g-3 p-3">
+          <input type="hidden" id="editId">
+          <div class="col-md-6">
+            <label class="form-label">Recipient</label>
+            <input id="editRecipient" class="form-control" required>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Subject</label>
+            <input id="editSubject" class="form-control" required>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Tax Identification no</label>
+            <input id="editRef" class="form-control">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Officer</label>
+            <input id="editOfficer" class="form-control">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Date Issued</label>
+            <input id="editDateIssued" type="date" class="form-control" required>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Due Date</label>
+            <input id="editDueDate" type="date" class="form-control" required>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" data-bs-dismiss="modal" type="button">Cancel</button>
+          <button class="btn btn-primary" type="submit">Save changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+/* style.css */
+body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; }
+.card-stat { border-radius: 12px; background: linear-gradient(180deg,#1e63d6,#1558c4); color: #fff; }
+.card-stat h2 { font-weight:700; }
+.table-hover tbody tr:hover { background: #f7fbff; }
+.card { border-radius: 10px; }
+
+.due {
+    background-color: red;
+}
